@@ -7,6 +7,13 @@ terraform {
   }
 
   required_version = ">= 1.1.0"
+
+  cloud {
+    organization = "intrinsic-michal-turczyn"
+    workspaces {
+      name = "terraform-lab"
+    }
+  }
 }
 
 provider "azurerm" {
