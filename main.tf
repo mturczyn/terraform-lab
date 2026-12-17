@@ -13,7 +13,19 @@ provider "azurerm" {
   features {}
 }
 
-resource "azurerm_resource_group" "terraform-lab-rg" {
-  name     = "terraform-lab-rg"
-  location = "Poland Central"
+resource "azurerm_resource_group" "terraform_lab_rg" {
+  name     = var.resource_group_name
+  location = "polandcentral"
+
+  tags = {
+    Environment = "Terraform Lab"
+    IaC   = "Terraform"
+  }
+}
+
+resource "azurerm_virtual_network" "vnet" {
+  name = "myTFvnet"
+  address_space = ["10.0.0.0/16"]
+  location = "polandcentral"
+  resource_group_name = azurerm_resource_group.terraform_lab_rg.name
 }
